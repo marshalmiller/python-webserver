@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  webserver:
+    build: .
+    ports:
+      - "8000:80"
+    environment:
+      - PORT=80
+      - HOST=0.0.0.0
+      - STATIC_DIR=./static
+    # volumes:
+      # Mount static directory for development (optional)
+      # Uncomment the lines below for live reloading during development
+      # - ./static:/app/static
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:80')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
